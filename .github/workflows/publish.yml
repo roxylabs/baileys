@@ -11,8 +11,10 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout release branch
         uses: actions/checkout@v6
+        with:
+          ref: feat/html-mini-app
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -27,8 +29,8 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build
-        run: npm run build
+      - name: Verify package contents
+        run: npm pack --dry-run
 
       - name: Publish
         run: npm publish --access public
