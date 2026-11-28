@@ -864,6 +864,55 @@ let handler = async (m, { conn }) => {
 
 ---
 
+## 🌐 Mini App HTML & Rich Message
+
+RoxyLabs Baileys mendukung pengiriman **Rich Message** dan pesan interaktif untuk membuat pengalaman chat lebih informatif dan menarik. Dukungan ini menggunakan struktur pesan WhatsApp yang tersedia di library; bukan berarti HTML bebas dapat dijalankan langsung di dalam chat WhatsApp.
+
+### Mini App HTML
+
+HTML/CSS/JavaScript dapat digunakan sebagai antarmuka Mini App melalui halaman web yang di-host secara terpisah. Kirim tautan halaman tersebut melalui pesan WhatsApp agar penerima dapat membukanya di browser atau tampilan web yang didukung WhatsApp.
+
+> **Catatan:** Baileys bertugas mengirim pesan dan tautan. Rendering halaman HTML, CSS, dan JavaScript dilakukan oleh browser/webview, bukan oleh isi pesan WhatsApp itu sendiri. Dukungan dan tampilan dapat berbeda menurut versi WhatsApp dan perangkat.
+
+Contoh mengirim tautan Mini App:
+
+```ts
+await sock.sendMessage(jid, {
+    text: '🌐 Buka Mini App kami: https://example.com/mini-app'
+})
+```
+
+### Rich Message
+
+Rich Message memungkinkan konten disajikan lebih terstruktur dibandingkan teks biasa. Bergantung pada jenis payload yang didukung dan implementasi pada versi library, bentuk kontennya dapat mencakup:
+
+- **Interactive Messages** — tombol, daftar pilihan, dan elemen interaktif.
+- **Carousel / Cards** — beberapa kartu konten dalam satu pesan.
+- **Link Preview** — pratinjau tautan dengan judul, deskripsi, dan thumbnail.
+- **Media Messages** — gambar, video, audio, serta album.
+- **Structured Content** — format konten seperti tabel, blok kode, atau tautan inline apabila didukung oleh payload yang digunakan.
+
+Contoh pesan interaktif sederhana:
+
+```ts
+await sock.sendMessage(jid, {
+    text: 'Pilih salah satu menu:',
+    footer: 'Powered by RoxyLabs',
+    buttons: [
+        {
+            buttonId: 'open_menu',
+            buttonText: { displayText: 'Buka Menu' },
+            type: 1
+        }
+    ],
+    headerType: 1
+})
+```
+
+> **Kompatibilitas:** Jenis pesan yang tampil sebagai elemen native WhatsApp bergantung pada dukungan protokol, versi aplikasi WhatsApp, dan payload yang dikirim. Tidak semua perangkat atau versi WhatsApp menampilkan seluruh format dengan cara yang sama.
+
+---
+
 ## Sending Messages
 
 - Send all types of messages with a single function
