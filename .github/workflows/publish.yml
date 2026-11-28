@@ -10,10 +10,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout release branch
+      - name: Checkout repository
         uses: actions/checkout@v6
-        with:
-          ref: feat/html-mini-app
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
