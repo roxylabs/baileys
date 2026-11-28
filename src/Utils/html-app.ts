@@ -55,10 +55,10 @@ export function checkHtmlApp(html, { trustedSources = [], maxBytes = DEFAULT_MAX
       errors.push(`Ukuran HTML melewati batas ${maxBytes} byte (saat ini ${bytes} byte).`);
     }
 
-    if (!/<html[\\s>]/i.test(html) && !/<body[\\s>]/i.test(html)) {
+    if (!/<html[\s>]/i.test(html) && !/<body[\s>]/i.test(html)) {
       warnings.push('HTML tidak terlihat seperti dokumen lengkap; fragmen tetap dapat dicoba.');
     }
-    if (/<script[\\s>]/i.test(html) || /\\son[a-z]+\\s*=/i.test(html)) {
+    if (/<script[\s>]/i.test(html) || /\son[a-z]+\s*=/i.test(html)) {
       warnings.push('HTML memuat JavaScript/event handler. Pastikan kode berasal dari sumber tepercaya.');
     }
     if (/https?:\\/\\//i.test(html) && !/<meta[^>]+content=["'][^"']*upgrade-insecure-requests/i.test(html)) {
@@ -99,6 +99,7 @@ export async function sendHtmlApp(sock, jid, html, options = {}) {
     label = 'Buka aplikasi interaktif',
     footer,
     forwarded,
+    contextInfo = {},
     trustedSources = [],
     maxBytes = DEFAULT_MAX_HTML_BYTES,
     ...sendOptions
