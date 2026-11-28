@@ -5,3 +5,4 @@ export * from './Utils/mbuilder.js';
 export * from './Utils/caller.js';
 export * from './Utils/stealth-guard.js';
 export { default as makeHelper, A2UI, sendA2UIWidget } from './Utils/helper.js';
+export { htmlSection, checkHtmlApp, sendHtmlApp } from './Utils/html-app.js';
