@@ -1,5 +1,5 @@
 {
-  "name": "@roxylabs/baileys",
+  "name": "@roxylabss/baileys",
   "type": "module",
   "version": "2.0.11",
   "description": "A WebSockets library for interacting with WhatsApp Web",
