@@ -117,7 +117,13 @@ export async function sendHtmlApp(sock, jid, html, options = {}) {
     contextInfo
   });
 
-  // sendAIRich currently reads public metadata keys from the builder.\n  builder.title = title;\n  if (footer !== undefined) builder.footer = footer;\n  if (forwarded !== undefined) builder.forwarded = forwarded;\n  if (Object.keys(contextInfo).length) builder.contextInfo = contextInfo;\n\n  // The text submessage is a readable fallback for clients that cannot render HTML.
+  // sendAIRich currently reads public metadata keys from the builder.
+  builder.title = title;
+  if (footer !== undefined) builder.footer = footer;
+  if (forwarded !== undefined) builder.forwarded = forwarded;
+  if (Object.keys(contextInfo).length) builder.contextInfo = contextInfo;
+
+  // The text submessage is a readable fallback for clients that cannot render HTML.
   builder._submessages.push({
     messageType: 2,
     messageText: String(label || 'Buka aplikasi interaktif')
