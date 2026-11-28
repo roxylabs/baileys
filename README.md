@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/roxylabs/baileys/main/Media/banner.png" alt="@roxyylabss/baileys" width="760" />
+  <img src="https://raw.githubusercontent.com/roxylabs/baileys/main/Media/banner.png" alt="@roxylabss/baileys" width="760" />
 </p>
 
-<h1 align="center">@roxyylabss/baileys</h1>
+<h1 align="center">@roxylabss/baileys</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@roxyylabss/baileys"><img src="https://img.shields.io/npm/v/@roxyylabss/baileys?color=e11d48&label=npm" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@roxylabss/baileys"><img src="https://img.shields.io/npm/v/@roxylabss/baileys?color=e11d48&label=npm" alt="npm version" /></a>
   <img src="https://img.shields.io/badge/node-%3E%3D20-16a34a" alt="Node.js >= 20" />
   <img src="https://img.shields.io/badge/module-ESM-f59e0b" alt="ESM" />
   <img src="https://img.shields.io/badge/license-MIT-3b82f6" alt="License MIT" />
@@ -173,7 +173,7 @@ WhatsApp provides a multi-device API that allows Baileys to be authenticated as 
 > You can customize browser name if you connect with **QR-CODE**, with `Browser` constant, we have some browsers config, **see [here](https://baileys.whiskeysockets.io/types/BrowsersMap.html)**
 
 ```ts
-import makeWASocket from '@roxyylabss/baileys'
+import makeWASocket from '@roxylabss/baileys'
 
 const sock = makeWASocket({
     // can provide additional config here
@@ -193,7 +193,7 @@ If the connection is successful, you will see a QR code printed on your terminal
 The phone number can't have `+` or `()` or `-`, only numbers, you must provide country code
 
 ```ts
-import makeWASocket from '@roxyylabss/baileys'
+import makeWASocket from '@roxylabss/baileys'
 
 const sock = makeWASocket({
     // can provide additional config here
@@ -266,7 +266,7 @@ You obviously don't want to keep scanning the QR code every time you want to con
 
 So, you can load the credentials to log back in:
 ```ts
-import makeWASocket, { useMultiFileAuthState } from '@roxyylabss/baileys'
+import makeWASocket, { useMultiFileAuthState } from '@roxylabss/baileys'
 
 const { state, saveCreds } = await useMultiFileAuthState('auth_info_baileys')
 
@@ -309,7 +309,7 @@ sock.ev.on('messages.upsert', ({ messages }) => {
 > For reliable serialization of the authentication state, especially when storing as JSON, always use the BufferJSON utility.
 
 ```ts
-import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@roxyylabss/baileys'
+import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@roxylabss/baileys'
 import { Boom } from '@hapi/boom'
 
 async function connectToWhatsApp () {
@@ -350,7 +350,7 @@ connectToWhatsApp()
 
 ### For example if you use useSingleFileAuthState and useMongoFileAuthState
 ```ts
-import makeWASocket, { useSingleFileAuthState, useMongoFileAuthState } from '@roxyylabss/baileys'
+import makeWASocket, { useSingleFileAuthState, useMongoFileAuthState } from '@roxylabss/baileys'
 
 // Single Auth
 const { state, saveState } = await useSingleFileAuthState('./auth_info_baileys.json') 
@@ -374,7 +374,7 @@ const connectAuth = async() => {
         }
     })
   await client.connect()
-  const collection = client.db("@roxyylabss").collection("sessions")
+  const collection = client.db("@roxylabss").collection("sessions")
   return collection
 }
 
@@ -431,7 +431,7 @@ sock.ev.on('messages.update', event => {
 It can be used as follows:
 
 ```ts
-import makeWASocket, { makeInMemoryStore } from '@roxyylabss/baileys'
+import makeWASocket, { makeInMemoryStore } from '@roxylabss/baileys'
 // the store maintains the data of the WA connection in memory
 // can be written out to a file & read from it
 const store = makeInMemoryStore({ })
@@ -495,13 +495,13 @@ const resized = await sock.resize(buffer, 320, 320)
 > **Base URL:** `https://api.apocalypse.web.id`
 > **Docs:** `https://api.apocalypse.web.id/docs`
 
-`apocalypse` adalah global HTTP client yang otomatis tersedia setelah `require('@roxyylabss/baileys')`. Tidak perlu import apapun lagi.
+`apocalypse` adalah global HTTP client yang otomatis tersedia setelah `require('@roxylabss/baileys')`. Tidak perlu import apapun lagi.
 
 ### Cara Pakai Tanpa API Key
 
 ```js
 // Cukup require baileys seperti biasa, apocalypse langsung ada
-const { makeWASocket, useMultiFileAuthState } = require('@roxyylabss/baileys')
+const { makeWASocket, useMultiFileAuthState } = require('@roxylabss/baileys')
 
 // Di handler / file manapun — langsung pakai:
 const res = await apocalypse.get('/search/spotify?q=swim')
@@ -519,7 +519,7 @@ const res = await apocalypse.post('/ai/chatgpt', { text: 'halo' })
 
 ### Cara Pakai Dengan API Key
 
-`createApocalypse` tersedia **global** tanpa import, otomatis setelah `require('@roxyylabss/baileys')`.
+`createApocalypse` tersedia **global** tanpa import, otomatis setelah `require('@roxylabss/baileys')`.
 
 **Cara 1 — API key langsung di kode:**
 ```js
@@ -559,7 +559,7 @@ const api = createApocalypse({
 ```
 
 > [!NOTE]
-> `createApocalypse` dan `apocalypse` keduanya tersedia global — tidak perlu tulis `import` atau `require` apapun selain `require('@roxyylabss/baileys')` yang sudah ada di bot.js.
+> `createApocalypse` dan `apocalypse` keduanya tersedia global — tidak perlu tulis `import` atau `require` apapun selain `require('@roxylabss/baileys')` yang sudah ada di bot.js.
 
 ### Contoh Penggunaan Apocalypse
 
@@ -684,7 +684,7 @@ await apocalypse.get('/premium/endpoint', { q: 'test' })
 Gunakan helper `makeNewsletterUtils(conn)` yang menggabungkan semua fungsi kirim ke channel:
 
 ```js
-const { makeNewsletterUtils } = require('@roxyylabss/baileys')
+const { makeNewsletterUtils } = require('@roxylabss/baileys')
 const nl = makeNewsletterUtils(conn)
 
 const JID = '120363xxxxxxxxx@newsletter'
@@ -833,7 +833,7 @@ await conn.sendMessage(JID, { delete: { remoteJid: JID, fromMe: true, id: messag
 Berguna untuk mengubah `@lid` format (format baru WA) menjadi JID `@s.whatsapp.net` yang bisa dipakai mengirim pesan.
 
 ```js
-const { resolveJid, resolveJids } = require('@roxyylabss/baileys')
+const { resolveJid, resolveJids } = require('@roxylabss/baileys')
 
 // Resolve dari sender pesan (otomatis ambil dari m.sender / m.quoted / m.mentionedJid)
 const jid = await resolveJid(conn, m)
@@ -1757,7 +1757,7 @@ await sock.sendMessage(
                    type: "pix_static_code", 
                    pix_static_code:  { 
                       merchant_name: 'roxylabs', 
-                      key: 'example@roxyylabss.com', 
+                      key: 'example@roxylabss.com', 
                       key_type: 'EMAIL' // PHONE || EMAIL || CPF || EVP 
                    } 
                }] 
@@ -2149,7 +2149,7 @@ await sock.sendMessage(jid, {
 If you want to save the media you received
 ```ts
 import { createWriteStream } from 'fs'
-import { downloadMediaMessage, getContentType } from '@roxyylabss/baileys'
+import { downloadMediaMessage, getContentType } from '@roxylabss/baileys'
 
 sock.ev.on('messages.upsert', async ({ [m] }) => {
     if (!m.message) return // if there is no text or media message
